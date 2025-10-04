@@ -7,7 +7,29 @@
     <style>
         * {
             margin: 0;
-            padding: 0;
+        /* Touch-friendly interactions */
+        button, .slot-machine-lever {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        /* Prevent zoom on double-tap */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Allow text selection for advice text */
+        .advice-text, .terminal-line {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }            padding: 0;
             box-sizing: border-box;
         }
 
@@ -351,12 +373,245 @@
             margin: 10px 0;
         }
 
+        /* Mobile-first responsive design */
         @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .game-container {
+                padding: 15px;
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header-ascii {
+                font-size: 0.8rem;
+                line-height: 1.2;
+                margin-bottom: 10px;
+            }
+            
+            .header-title {
+                font-size: 1.8rem;
+                margin-bottom: 5px;
+            }
+            
+            .header-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+            
             .slots-container {
                 flex-direction: column;
                 gap: 15px;
+                margin-bottom: 20px;
             }
             
+            .reel-container {
+                margin-bottom: 10px;
+            }
+            
+            .reel-label {
+                font-size: 0.9rem;
+                padding: 8px;
+                margin-bottom: 10px;
+            }
+            
+            .symbol {
+                padding: 15px 10px;
+                min-height: 80px;
+            }
+            
+            .symbol-text {
+                font-size: 0.8rem;
+            }
+            
+            .spin-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+                margin: 15px 0;
+                min-height: 48px;
+            }
+            
+            .slot-machine-lever {
+                position: static;
+                transform: none;
+                width: 80px;
+                height: 100px;
+                margin: 20px auto;
+                display: block;
+                border-radius: 8px 8px 25px 25px;
+            }
+            
+            .slot-machine-lever::before {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .slot-machine-lever::after {
+                font-size: 0.6rem;
+                bottom: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .terminal-line {
+                font-size: 0.8rem;
+                margin-bottom: 5px;
+            }
+            
+            .advice-section {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .advice-title {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+            }
+            
+            .advice-text {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 15px;
+            }
+            
+            .stat-item {
+                padding: 10px;
+                text-align: center;
+            }
+            
+            .stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .stat-value {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Extra small screens */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .game-container {
+                padding: 10px;
+                margin: 5px;
+            }
+            
+            .header-title {
+                font-size: 1.5rem;
+            }
+            
+            .header-ascii {
+                font-size: 0.7rem;
+            }
+            
+            .reel-label {
+                font-size: 0.8rem;
+                padding: 6px;
+            }
+            
+            .symbol {
+                padding: 12px 8px;
+                min-height: 70px;
+            }
+            
+            .symbol-text {
+                font-size: 0.7rem;
+            }
+            
+            .spin-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .slot-machine-lever {
+                width: 70px;
+                height: 90px;
+            }
+            
+            .advice-section {
+                padding: 12px;
+            }
+            
+            .advice-title {
+                font-size: 1rem;
+            }
+            
+            .advice-text {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .slots-container {
+                flex-direction: row;
+                gap: 10px;
+            }
+            
+            .reel-container {
+                flex: 1;
+            }
+            
+            .symbol {
+                min-height: 60px;
+                padding: 8px 5px;
+            }
+            
+            .symbol-text {
+                font-size: 0.7rem;
+            }
+            
+            .controls {
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .slot-machine-lever {
+                width: 60px;
+                height: 80px;
+                margin: 0;
+        /* Touch-friendly interactions */
+        button, .slot-machine-lever {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        /* Prevent zoom on double-tap */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Allow text selection for advice text */
+        .advice-text, .terminal-line {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }            }
+        }            
             .header h1 {
                 font-size: 1.8rem;
             }
@@ -388,7 +643,6 @@
 
     <div class="header">
         <h1>ALIGNMENT SLOTS</h1>
-        <p>Spin to discover your risk & incentive alignment in the creator economy</p>
     </div>
 
     <div class="game-container">

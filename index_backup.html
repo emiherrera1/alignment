@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Capital - Alignment Slots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+            background: #000000;
+            color: #f5f5dc;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .ascii-art {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1;
+            white-space: pre;
+            color: #00ff00;
+            margin: 20px 0;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .header p {
+            color: #00ff41;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .game-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(245, 245, 220, 0.05);
+            border: 1px solid #f5f5dc;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(245, 245, 220, 0.2);
+            position: relative;
+        }
+
+        .slots-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+            position: relative;
+        }
+
+        .reel-container {
+            flex: 1;
+            text-align: center;
+        }
+
+        .reel-label {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(245, 245, 220, 0.1);
+            border: 1px solid #f5f5dc;
+        }
+
+        .reel {
+            width: 100%;
+            height: 250px;
+            border: 2px solid #f5f5dc;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(245, 245, 220, 0.3);
+        }
+
+        .symbol {
+            font-size: 3rem;
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            border: 1px solid #f5f5dc;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #f5f5dc;
+            box-shadow: 0 0 15px rgba(245, 245, 220, 0.3);
+        }
+
+        .symbol-text {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #e6e6d4;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .slot-machine-lever {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 200px;
+            background: linear-gradient(45deg, #d4af37, #b8860b);
+            border: 3px solid #f5f5dc;
+            border-radius: 10px 10px 30px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            animation: leverGlisten 3s ease-in-out infinite;
+        }
+
+        .slot-machine-lever::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #000;
+            border: 2px solid #f5f5dc;
+            border-radius: 50%;
+        }
+
+        .slot-machine-lever::after {
+            content: 'PULL';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .slot-machine-lever:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .slot-machine-lever.pulled {
+            transform: translateY(-50%) rotate(-15deg);
+            transition: transform 0.2s ease;
+        }
+
+        .slot-machine-lever.pulled::after {
+            content: 'PULLED';
+        }
+
+        @keyframes leverGlisten {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+            }
+        }
+
+        .spin-button {
+            background: #000;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: glisten 3s ease-in-out infinite;
+        }
+
+        .spin-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .spin-button:hover::before {
+            left: 100%;
+        }
+
+        .spin-button:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .spin-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            animation: none;
+        }
+
+        @keyframes glisten {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), 0 0 35px rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .results {
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #f5f5dc;
+            padding: 20px;
+            background: rgba(245, 245, 220, 0.05);
+        }
+
+        .alignment-score {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .score-perfect { color: #f5f5dc; }
+        .score-good { color: #d4af37; }
+        .score-poor { color: #cd853f; }
+
+        .multiplier {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #e6e6d4;
+        }
+
+        .risk-indicator {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid currentColor;
+            font-weight: bold;
+            margin: 5px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .risk-low { color: #f5f5dc; border-color: #f5f5dc; }
+        .risk-medium { color: #d4af37; border-color: #d4af37; }
+        .risk-high { color: #cd853f; border-color: #cd853f; }
+
+        .advice {
+            background: rgba(245, 245, 220, 0.05);
+            border: 1px solid #f5f5dc;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .advice h3 {
+            color: #f5f5dc;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .advice p {
+            color: #e6e6d4;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .share-button {
+            background: #000;
+            color: #f5f5dc;
+            border: 1px solid #f5f5dc;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .share-button:hover {
+            background: #f5f5dc;
+            color: #000;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(245, 245, 220, 0.05);
+            border: 1px solid #f5f5dc;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f5f5dc;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #e6e6d4;
+            margin-top: 5px;
+        }
+
+        .terminal-line {
+            color: #f5f5dc;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .slots-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .game-container {
+                padding: 15px;
+            }
+
+            .slot-machine-lever {
+                position: static;
+                transform: none;
+                width: 80px;
+                height: 100px;
+                margin: 20px auto;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ascii-art">
+██████╗ ██████╗ ███████╗ █████╗ ████████╗ ██████╗ ██████╗     ██████╗  █████╗ ██████╗ ██╗████████╗ █████╗ ██╗     
+██╔════╝██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝██╔═══██╗██╔══██╗   ██╔════╝ ██╔══██╗██╔══██╗██║╚══██╔══╝██╔══██╗██║     
+██║     ██║  ███╗█████╗  ███████║   ██║   ██║   ██║██████╔╝   ██║  ███╗███████║██████╔╝██║   ██║   ███████║██║     
+██║     ██║   ██║██╔══╝  ██╔══██║   ██║   ██║   ██║██╔══██╗   ██║   ██║██╔══██║██╔═══╝ ██║   ██║   ██╔══██║██║     
+╚██████╗╚██████╔╝███████╗██║  ██║   ██║   ╚██████╔╝██████╔╝   ╚██████╔╝██║  ██║██║     ██║   ██║   ██║  ██║███████╗
+ ╚═════╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═════╝     ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝
+    </div>
+
+    <div class="header">
+        <h1>ALIGNMENT SLOTS</h1>
+    </div>
+
+    <div class="game-container">
+        <div class="terminal-line">> Initializing Creator Economy Alignment Matrix...</div>
+        <div class="terminal-line">> Loading stakeholder profiles...</div>
+        <div class="terminal-line">> Ready for alignment assessment.</div>
+        
+        <div class="controls">
+            <div class="slot-machine-lever" id="slot-lever" onclick="pullLever()"></div>
+            
+            <button class="spin-button" id="spin-button" onclick="spinSlots()">
+                [ SPIN TO ALIGN ]
+            </button>
+        </div>
+        
+        <div class="slots-container">
+            <div class="reel-container">
+                <div class="reel-label">FOUNDER</div>
+                <div class="reel" id="founder-reel">
+                    <div class="symbol" id="founder-symbol">
+                        <div>[BLD]</div>
+                        <div class="symbol-text">Build Legacy</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reel-container">
+                <div class="reel-label">INVESTOR</div>
+                <div class="reel" id="investor-reel">
+                    <div class="symbol" id="investor-symbol">
+                        <div>[10X]</div>
+                        <div class="symbol-text">10x Returns</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reel-container">
+                <div class="reel-label">MANAGER</div>
+                <div class="reel" id="manager-reel">
+                    <div class="symbol" id="manager-symbol">
+                        <div>[RKT]</div>
+                        <div class="symbol-text">Rocket Growth</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <div class="alignment-score" id="alignment-score">Perfect Alignment!</div>
+            <div class="multiplier" id="multiplier">10x Multiplier</div>
+            <div id="risk-indicators"></div>
+        </div>
+
+        <div class="advice" id="advice" style="display: none;">
+            <h3>ALIGNMENT ANALYSIS</h3>
+            <p id="advice-text">Your alignment analysis will appear here after spinning.</p>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="share-button" onclick="shareResults()">[ SHARE RESULTS ]</button>
+            <button class="share-button" onclick="resetGame()">[ NEW GAME ]</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-spins">0</div>
+                <div class="stat-label">Total Spins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="perfect-alignments">0</div>
+                <div class="stat-label">Perfect Alignments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-multiplier">0x</div>
+                <div class="stat-label">Avg Multiplier</div>
+            </div>
+        </div>
+
+        <div class="terminal-line">> System Status: Online</div>
+        <div class="terminal-line">> Creator Economy Intelligence: Active</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
