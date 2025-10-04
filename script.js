@@ -1,4 +1,4 @@
-// Creator Capital Alignment Slots Game - Terminal Edition
+// Creator Capital Alignment Slots Game - Terminal Edition with Slot Machine Lever
 let gameStats = {
     totalSpins: 0,
     perfectAlignments: 0,
@@ -38,6 +38,26 @@ const alignmentMatrix = {
     'balanced': { 'reliable': 9, 'low-risk': 8, 'metrics': 7, 'high-risk': 4, 'aggressive': 5 },
     'flexible': { 'opportunistic': 9, 'metrics': 8, 'network': 7, 'patient': 6, 'aggressive': 6 }
 };
+
+function pullLever() {
+    const lever = document.getElementById('slot-lever');
+    
+    // Add pulled class for animation
+    lever.classList.add('pulled');
+    
+    // Add terminal feedback
+    addTerminalLine('> Lever pulled! Initiating spin sequence...');
+    
+    // Trigger spin after lever animation
+    setTimeout(() => {
+        spinSlots();
+    }, 500);
+    
+    // Reset lever after spin completes
+    setTimeout(() => {
+        lever.classList.remove('pulled');
+    }, 3000);
+}
 
 function spinSlots() {
     const spinButton = document.getElementById('spin-button');

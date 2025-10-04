@@ -57,6 +57,7 @@
             border: 1px solid #f5f5dc;
             padding: 30px;
             box-shadow: 0 0 20px rgba(245, 245, 220, 0.2);
+            position: relative;
         }
 
         .slots-container {
@@ -64,6 +65,7 @@
             justify-content: space-between;
             margin-bottom: 30px;
             gap: 20px;
+            position: relative;
         }
 
         .reel-container {
@@ -121,6 +123,71 @@
         .controls {
             text-align: center;
             margin-bottom: 30px;
+            position: relative;
+        }
+
+        .slot-machine-lever {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 200px;
+            background: linear-gradient(45deg, #d4af37, #b8860b);
+            border: 3px solid #f5f5dc;
+            border-radius: 10px 10px 30px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            animation: leverGlisten 3s ease-in-out infinite;
+        }
+
+        .slot-machine-lever::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #000;
+            border: 2px solid #f5f5dc;
+            border-radius: 50%;
+        }
+
+        .slot-machine-lever::after {
+            content: 'PULL';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .slot-machine-lever:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .slot-machine-lever.pulled {
+            transform: translateY(-50%) rotate(-15deg);
+            transition: transform 0.2s ease;
+        }
+
+        .slot-machine-lever.pulled::after {
+            content: 'PULLED';
+        }
+
+        @keyframes leverGlisten {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+            }
         }
 
         .spin-button {
@@ -297,6 +364,15 @@
             .game-container {
                 padding: 15px;
             }
+
+            .slot-machine-lever {
+                position: static;
+                transform: none;
+                width: 80px;
+                height: 100px;
+                margin: 20px auto;
+                display: block;
+            }
         }
     </style>
 </head>
@@ -319,6 +395,14 @@
         <div class="terminal-line">> Initializing Creator Economy Alignment Matrix...</div>
         <div class="terminal-line">> Loading stakeholder profiles...</div>
         <div class="terminal-line">> Ready for alignment assessment.</div>
+        
+        <div class="controls">
+            <div class="slot-machine-lever" id="slot-lever" onclick="pullLever()"></div>
+            
+            <button class="spin-button" id="spin-button" onclick="spinSlots()">
+                [ SPIN TO ALIGN ]
+            </button>
+        </div>
         
         <div class="slots-container">
             <div class="reel-container">
@@ -350,12 +434,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="controls">
-            <button class="spin-button" id="spin-button" onclick="spinSlots()">
-                [ SPIN TO ALIGN ]
-            </button>
         </div>
 
         <div class="results" id="results" style="display: none;">
